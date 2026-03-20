@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The UNIMATIC Core — 6-Day Email Course</title>
+
+    <!-- Fix #7: OG & SEO meta tags -->
+    <meta name="description" content="A six-day deep dive into the philosophy, design discipline, and Italian spirit that sits underneath the UNIMATIC dial. Free educational email series.">
+    <meta property="og:title" content="The UNIMATIC Core — 6-Day Email Course">
+    <meta property="og:description" content="A six-day deep dive into the philosophy, design discipline, and Italian spirit underneath the UNIMATIC dial. Free. One email per day.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://unimatic.it/og-image.jpg"><!-- swap with real image -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The UNIMATIC Core — 6-Day Email Course">
+    <meta name="twitter:description" content="A six-day deep dive into the philosophy, design discipline, and Italian spirit underneath the UNIMATIC dial.">
+
+    <!-- Favicon: black square, lume dot -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><circle cx='16' cy='16' r='6' fill='%23c1ff3d'/></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fix #10: Trimmed DM Mono to 400 & 700 only — removed 300, 300i, 500 -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --unimatic-black: #000000;
+            --unimatic-dark-grey: #1e1e1e;
+            --unimatic-bg-light: #e5e5e5;
+            --unimatic-mid-grey: #333333;
+            --unimatic-lume: #c1ff3d;
+            --unimatic-off-white: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--unimatic-bg-light);
+            color: var(--unimatic-black);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Fix #5: Gate cursor: none to pointer devices only */
+        @media (pointer: fine) {
+            body { cursor: none; }
+            a, button, input { cursor: none; }
+        }
+
+        .mono { font-family: 'DM Mono', monospace; }
+        .bebas { font-family: 'Bebas Neue', sans-serif; }
+        .lume-text { color: var(--unimatic-lume); }
+        .lume-bg { background-color: var(--unimatic-lume); }
+
+        /* ── NOISE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.1;
+        }
+
+        /* ── GRID BACKGROUND ── */
+        .section-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── TICKER ── */
+        .ticker {
+            border-top: 2px solid var(--unimatic-black);
+            border-bottom: 2px solid var(--unimatic-black);
+            padding: 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--unimatic-black);
+            position: relative;
+            z-index: 20;
+        }
+        .ticker-inner {
+            display: inline-flex;
+            animation: ticker-move 30s linear infinite;
+        }
+        .ticker-item {
+            font-family: 'DM Mono', monospace;
+            font-size: 18px;
+            letter-spacing: 0.25em;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0 50px;
+            display: flex;
+            align-items: center;
+        }
+        .ticker-item span {
+            color: var(--unimatic-lume);
+            margin: 0 15px;
+        }
+        @keyframes ticker-move {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ── TYPOGRAPHY ── */
+        .title-branded {
+            font-size: clamp(60px, 12vw, 130px);
+            line-height: 0.85;
+            letter-spacing: 0.02em;
+            color: var(--unimatic-black);
+        }
+        .title-branded span {
+            color: var(--unimatic-lume);
+        }
+
+        /* ── GLOWING BUTTON ── */
+        .glow-button {
+            background-color: var(--unimatic-black);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 rgba(193, 255, 61, 0);
+        }
+        .glow-button:hover {
+            background-color: var(--unimatic-black);
+            box-shadow: 0 0 20px rgba(193, 255, 61, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* ── SYLLABUS CARDS ── */
+        .syllabus-card {
+            background-color: #ffffff;
+            border: 2px solid var(--unimatic-black);
+            border-radius: 12px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .syllabus-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Fix #6: Hover only applies after card is revealed — no conflict with entrance animation */
+        .syllabus-card.revealed:hover {
+            transform: translateY(-8px);
+            border-color: var(--unimatic-lume);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .day-label {
+            background: transparent;
+            padding: 2px 8px;
+            display: inline-block;
+            color: var(--unimatic-black);
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .syllabus-card.revealed:hover .day-label {
+            background: #000000;
+            color: #c1ff3d;
+            letter-spacing: 0.2em;
+        }
+
+        .bonus-tag-refined {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--unimatic-black);
+            color: var(--unimatic-lume);
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 6px 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        /* Custom cursor — hidden by default, shown only on pointer:fine (mouse) devices */
+        #custom-cursor {
+            display: none;
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background-color: var(--unimatic-lume);
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out;
+        }
+        @media (pointer: fine) {
+            #custom-cursor { display: block; }
+        }
+        #custom-cursor.active {
+            transform: translate(-50%, -50%) scale(2.5);
+        }
+
+        /* ── HERO ENTRANCE ── */
+        .hero-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .hero-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── NAV ── */
+        .nav-link.active {
+            border-bottom: 2px solid var(--unimatic-lume);
+        }
+        nav .nav-link {
+            position: relative;
+            opacity: 1 !important;
+        }
+        nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #c1ff3d;
+            transition: width 0.3s ease;
+        }
+        nav .nav-link:hover::after { width: 100%; }
+
+        /* ── MOBILE NAV (Fix #3) ── */
+        #mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 200;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+        #mobile-menu.open { display: flex; }
+        #mobile-menu a {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        #mobile-menu a:hover { color: var(--unimatic-lume); }
+        #mobile-menu .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            font-family: 'DM Mono', monospace;
+            padding: 0.5rem;
+        }
+
+        /* ── INPUT FOCUS ── */
+        .email-input {
+            transition: box-shadow 0.2s ease;
+        }
+        .email-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #c1ff3d;
+        }
+
+        /* ── BUTTON PRESS ── */
+        .submit-btn:active {
+            transform: translateY(1px) scale(0.97);
+            transition: transform 100ms ease;
+        }
+
+        /* ── BRAND TEXT EXPAND (nav + footer) ── */
+        footer .bebas.text-4xl,
+        #nav-logo {
+            transition: letter-spacing 0.3s ease;
+            cursor: default;
+        }
+        footer .bebas.text-4xl:hover,
+        #nav-logo:hover { letter-spacing: 0.25em; }
+
+        /* ── SCROLL PROGRESS BAR ── */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--unimatic-lume);
+            z-index: 1000;
+            transition: width 0.05s linear;
+        }
+
+        /* ── SHAKE ── */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+            border-color: #ff4d4d !important;
+        }
+
+        /* ── LUME FLICKER ── */
+        @keyframes lumeCharge {
+            0% { text-shadow: none; filter: brightness(1); }
+            40% { text-shadow: 0 0 20px #c1ff3d, 0 0 40px #c1ff3d; filter: brightness(1.3); }
+            100% { text-shadow: none; filter: brightness(1); }
+        }
+        .lume-flicker {
+            animation: lumeCharge 600ms ease-out forwards;
+            display: inline-block;
+        }
+
+        /* ── TESTIMONIALS SECTION TEXTURE ── */
+        .testimonials-section {
+            position: relative;
+            background: #424242;
+        }
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+        }
+
+        /* ── TESTIMONIALS ── */
+        .testimonial-card {
+            border: 2px solid rgba(255,255,255,0.08);
+            background: #fff;
+            border-radius: 12px;
+            padding: 2.5rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .testimonial-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .testimonial-card blockquote {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            line-height: 1.75;
+            color: #111111;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-card .source {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--unimatic-black);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .testimonial-card .source::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--unimatic-lume);
+            flex-shrink: 0;
+        }
+
+        /* ── FORM SUCCESS STATE ── */
+        .form-success {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+            border: 2px solid var(--unimatic-lume);
+            background: #000;
+        }
+        .form-success.show { display: flex; }
+        .form-success p {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.8rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-align: center;
+        }
+        .form-success .success-headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--unimatic-lume);
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Custom Cursor (only renders on pointer:fine via CSS) -->
+    <div id="custom-cursor" aria-hidden="true"></div>
+
+    <!-- Fix #3: Mobile Nav Overlay -->
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation">
+        <button class="close-btn" id="mobile-close" aria-label="Close menu">✕</button>
+        <a href="#philosophy" class="mobile-nav-link">Philosophy</a>
+        <a href="#curriculum" class="mobile-nav-link">Six Days</a>
+        <a href="#signup" class="mobile-nav-link" style="color: var(--unimatic-lume);">Join the Lab</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="border-b border-black/10 py-6 px-6 md:px-12 flex justify-between items-center sticky top-0 bg-[#e5e5e5]/90 backdrop-blur-md z-50">
+        <div id="nav-logo" class="bebas font-bold tracking-widest text-2xl text-black">UNIMATIC<span class="lume-text ml-1">CORE</span></div>
+        <!-- Desktop nav -->
+        <div class="hidden md:flex space-x-8 text-[12px] mono uppercase tracking-widest font-bold items-center text-black">
+            <a href="#philosophy" class="nav-link pb-1">Philosophy</a>
+            <a href="#curriculum" class="nav-link pb-1">Six Days</a>
+            <a href="#signup" class="bg-black text-white px-5 py-2.5 rounded-xl font-bold hover:bg-zinc-800 transition shadow-lg">Join the Lab</a>
+        </div>
+        <!-- Fix #3: Mobile hamburger -->
+        <button id="hamburger" class="md:hidden flex flex-col gap-[5px] p-2" aria-label="Open menu" aria-expanded="false">
+            <span class="w-6 h-[2px] bg-black block"></span>
+            <span class="w-6 h-[2px] bg-black block"></span>
+            <span class="w-6 h-[2px] bg-black block"></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-24 px-6 md:px-12 border-b border-black/10 overflow-hidden text-center">
+        <div class="section-grid"></div>
+        <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
+
+            <p class="hero-animate mono text-black uppercase tracking-[0.4em] text-[16px] mb-12 font-bold flex items-center gap-6">
+                <span class="w-16 h-px bg-black/40"></span> Free Educational Email Series <span class="w-16 h-px bg-black/40"></span>
+            </p>
+
+            <h1 class="hero-animate bebas title-branded mb-10 uppercase">
+                The <span>UNIMATIC</span> Core
+            </h1>
+
+            <p class="hero-animate text-xl md:text-2xl text-zinc-700 font-light mb-12 max-w-2xl leading-relaxed">
+                A six-day deep dive into the philosophy, design discipline, and Italian spirit that sits underneath the UNIMATIC dial.
+            </p>
+
+            <!-- Fix #1: Hero form is now a real <form> element -->
+            <div class="hero-animate w-full max-w-lg mb-16">
+                <form id="hero-form" class="flex flex-col gap-4" novalidate>
+                    <div class="flex flex-col md:flex-row shadow-xl">
+                        <input type="email" name="email" placeholder="your@email.com"
+                            class="email-input bg-white border-2 border-black px-6 py-4 flex-grow focus:outline-none mono text-sm text-black rounded-tl-xl rounded-tr-xl md:rounded-tr-none md:rounded-bl-xl"
+                            required aria-label="Email address">
+                        <button type="submit" class="submit-btn glow-button font-bold py-4 px-10 bebas tracking-widest text-2xl hover:brightness-110 transition whitespace-nowrap rounded-bl-xl rounded-br-xl md:rounded-bl-none md:rounded-tr-xl">
+                            Send Me Day 1
+                        </button>
+                    </div>
+                    <p class="mono text-[13px] text-zinc-800 uppercase tracking-widest font-bold">One email per day. No marketing fluff.</p>
+                </form>
+                <!-- Success state -->
+                <div id="hero-success" class="form-success">
+                    <div class="success-headline">You're in.</div>
+                    <p>Check your inbox — Day 1 is on its way.</p>
+                </div>
+            </div>
+
+            <p class="mono text-zinc-500 uppercase tracking-[0.4em] text-[11px] mt-4 font-bold">Continuous Watchmaking Research Lab — Milan, Italy</p>
+        </div>
+    </header>
+
+    <!-- Fix #9: aria-hidden on ticker — purely decorative -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-inner">
+            <span class="ticker-item">Continuous Research Lab <span>—</span></span>
+            <span class="ticker-item">No Marketing Fluff <span>—</span></span>
+            <span class="ticker-item">Six Days Free <span>—</span></span>
+            <span class="ticker-item">Milan-Based Lab <span>—</span></span>
+            <span class="ticker-item">Design by Removal <span>—</span></span>
+            <span class="ticker-item">Continuous Research Lab <span>—</span></span>
+            <span class="ticker-item">No Marketing Fluff <span>—</span></span>
+            <span class="ticker-item">Six Days Free <span>—</span></span>
+            <span class="ticker-item">Milan-Based Lab <span>—</span></span>
+            <span class="ticker-item">Design by Removal <span>—</span></span>
+        </div>
+    </div>
+
+    <!-- Philosophy -->
+    <section id="philosophy" class="py-32 px-6 md:px-12 bg-white border-b border-black/5">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 text-black">
+                <span class="mono text-[14px] bg-black text-white px-3 py-1.5 font-bold uppercase tracking-widest">The Core Problem</span>
+                <h2 class="text-5xl md:text-7xl bebas leading-[0.9] tracking-tight">Noise Pretends <br>to Be Meaning</h2>
+                <div class="space-y-6 text-zinc-700 text-lg md:text-xl leading-relaxed font-light">
+                    <p>
+                        Most brands use limited drops and collaborations to create hype. UNIMATIC is different. We reach you through presence—a choice of restraint that speaks louder than a marketing budget.
+                    </p>
+                    <p>
+                        We don't call ourselves a brand. We call ourselves a "Continuous watchmaking research lab." A brand asks "What will sell?" A lab asks "What do we want to explore next?"
+                    </p>
+                </div>
+                <p class="text-black text-xl md:text-2xl font-light italic border-l-4 border-black pl-8 py-2">
+                    "Feeling doesn't come from features. It comes from restraint."
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center justify-center py-24 px-8 border-4 border-black rounded-sm bg-black">
+                <div class="w-28 h-28 mb-12 text-white" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="10" fill="var(--unimatic-lume)"/>
+                    </svg>
+                </div>
+                <div class="text-center space-y-6">
+                    <div class="bebas text-6xl text-white tracking-[0.1em] uppercase">Optimized for Presence</div>
+                    <div class="w-20 h-px bg-white/20 mx-auto"></div>
+                    <p class="mono text-[14px] lume-text uppercase tracking-[0.4em] font-bold">Continuous Watchmaking Research Lab</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section id="curriculum" class="py-32 px-6 md:px-12 bg-[#e5e5e5] border-y border-black relative overflow-hidden">
+        <div class="section-grid"></div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-4">
+                <div>
+                    <h2 class="text-5xl bebas mb-4 text-black tracking-wide uppercase">The Syllabus</h2>
+                    <p class="bg-black text-white px-3 py-1.5 inline-block mono uppercase tracking-[0.3em] text-sm font-bold">Six Sessions</p>
+                </div>
+                <div class="text-zinc-500 mono text-[13px] uppercase tracking-widest max-w-xs font-bold">
+                    One email per day. No selling. Just the philosophy.
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-10 syllabus-card">
+                    <span class="day-label mono text-[14px] mb-6 block uppercase tracking-[0.1em]">Day 1</span>
+                    <h3 class="bebas text-4xl mb-5 text-black tracking-wide uppercase">The Years Before the Brand</h3>
+                    <p class="text-zinc-600 text-lg leading-relaxed font-light">The origin story: from a decade-long obsession to a cold email that changed everything.</p>
+                </div>
+                <div class="p-10 syllabus-card">
+                    <span class="day-label mono text-[14px] mb-6 block uppercase tracking-[0.1em]">Day 2</span>
+                    <h3 class="bebas text-4xl mb-5 text-black tracking-wide uppercase">Design by Removal</h3>
+                    <p class="text-zinc-600 text-lg leading-relaxed font-light">Why we strip decoration to find the absolute minimum required to fulfill a watch's purpose.</p>
+                </div>
+                <div class="p-10 syllabus-card">
+                    <span class="day-label mono text-[14px] mb-6 block uppercase tracking-[0.1em]">Day 3</span>
+                    <h3 class="bebas text-4xl mb-5 text-black tracking-wide uppercase">Beyond the Spec Sheet</h3>
+                    <p class="text-zinc-600 text-lg leading-relaxed font-light">Why technical specs mean nothing if the watch doesn't feel right after 30 days.</p>
+                </div>
+                <div class="p-10 syllabus-card">
+                    <span class="day-label mono text-[14px] mb-6 block uppercase tracking-[0.1em]">Day 4</span>
+                    <h3 class="bebas text-4xl mb-5 text-black tracking-wide uppercase">Made in Italy by Belief</h3>
+                    <p class="text-zinc-600 text-lg leading-relaxed font-light">Why "Made in Italy" is a statement of design philosophy, prioritizing how an object ages.</p>
+                </div>
+                <div class="p-10 syllabus-card">
+                    <span class="day-label mono text-[14px] mb-6 block uppercase tracking-[0.1em]">Day 5</span>
+                    <h3 class="bebas text-4xl mb-5 text-black tracking-wide uppercase">The Quiet Collector's Club</h3>
+                    <p class="text-zinc-600 text-lg leading-relaxed font-light">A community built on shared taste and quiet discovery rather than loud logos.</p>
+                </div>
+                <div class="p-10 syllabus-card">
+                    <div class="bonus-tag-refined">Bonus Content</div>
+                    <span class="day-label mono text-[14px] mb-6 block uppercase tracking-[0.1em]">Day 6</span>
+                    <h3 class="bebas text-4xl mb-5 text-black tracking-wide uppercase">The First Time You Wear It</h3>
+                    <p class="text-zinc-600 text-lg leading-relaxed font-light">Real proof. What happens when the philosophy finally meets the wearer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section py-16 px-6 md:px-12 border-t border-black/20 overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="mb-10">
+                <h2 class="bebas text-5xl md:text-6xl text-white tracking-wide uppercase mb-3">What Collectors Say</h2>
+                <span class="mono text-[13px] text-white/40 uppercase tracking-[0.3em] font-bold">Real owners. Real wear.</span>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <div class="testimonial-card">
+                    <blockquote>"Even as a lone UNIMATIC owner, this watch has rapidly become my go-to for every single day."</blockquote>
+                    <div class="source">UNIMATIC Owner</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <blockquote>"The best watch they have made to date. I went on to buy three more."</blockquote>
+                    <div class="source">WatchUSeek</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <blockquote>"It's my favorite watch in my collection — and while it has quenched some of my collecting thirst, it's only made me hungrier for the next piece."</blockquote>
+                    <div class="source">UNIMATIC Owner</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="signup" class="py-40 px-6 md:px-12 bg-white relative overflow-hidden">
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <p class="mono text-black text-[13px] uppercase tracking-[0.4em] mb-6 font-bold">Ready to Start</p>
+            <h2 class="bebas text-7xl md:text-9xl mb-8 text-black leading-none uppercase">Understand <br>something deeper.</h2>
+            <!-- Fix #2: border-lume-text → border-[#c1ff3d] -->
+            <p class="text-zinc-600 mb-12 text-xl font-light">Enter your email to begin <span class="mono font-bold text-black border-b-2 border-[#c1ff3d]">The UNIMATIC Core</span>.</p>
+
+            <!-- Fix #1 & #4: Proper form element + email service integration -->
+            <form id="cta-form" class="flex flex-col md:flex-row gap-0 max-w-md mx-auto" novalidate>
+                <input type="email" name="email" placeholder="your@email.com"
+                    class="email-input bg-white border-2 border-black px-6 py-4 flex-grow text-black focus:outline-none mono text-sm rounded-tl-xl rounded-tr-xl md:rounded-tr-none md:rounded-bl-xl"
+                    required aria-label="Email address">
+                <button type="submit" class="submit-btn glow-button font-bold py-4 px-10 bebas text-2xl tracking-widest hover:brightness-110 transition rounded-bl-xl rounded-br-xl md:rounded-bl-none md:rounded-tr-xl">
+                    Start the course
+                </button>
+            </form>
+            <!-- Success state -->
+            <div id="cta-success" class="form-success max-w-md mx-auto mt-4">
+                <div class="success-headline">You're in.</div>
+                <p>Check your inbox — Day 1 is on its way.</p>
+            </div>
+        </div>
+
+        <!-- Faint parallax wordmark -->
+        <div id="cta-parallax" class="absolute top-1/2 left-1/2 opacity-[0.03] pointer-events-none select-none" aria-hidden="true" style="transform: translate(-50%, -50%);">
+            <span class="bebas text-[300px] text-black uppercase">UNIMATIC</span>
+        </div>
+
+        <!-- Faint target logos -->
+        <div class="absolute pointer-events-none select-none" aria-hidden="true" style="width:220px;height:220px;top:-60px;left:-60px;opacity:0.045;">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <circle cx="50" cy="50" r="44" stroke="black" stroke-width="3"/>
+                <circle cx="50" cy="50" r="9" fill="black"/>
+            </svg>
+        </div>
+        <div class="absolute pointer-events-none select-none" aria-hidden="true" style="width:160px;height:160px;bottom:-40px;right:-30px;opacity:0.035;">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <circle cx="50" cy="50" r="44" stroke="black" stroke-width="3"/>
+                <circle cx="50" cy="50" r="9" fill="black"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-20 px-6 md:px-12 border-t border-black/10 bg-[#e5e5e5] text-center overflow-hidden">
+        <div class="section-grid"></div>
+        <div class="relative z-10">
+            <div class="bebas text-4xl text-black mb-6 tracking-widest uppercase">UNIMATIC</div>
+            <p class="mono text-zinc-600 text-[12px] uppercase tracking-[0.3em] font-bold">© 2026 UNIMATIC — Continuous Watchmaking Research Lab</p>
+            <p class="mono text-zinc-600 text-[11px] uppercase tracking-[0.3em] mt-2">Milan, Italy</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // ── FIX #4: EMAIL SUBMISSION ──
+            // Replace FORM_ENDPOINT with your ConvertKit, Beehiiv, or Mailchimp form action URL.
+            // ConvertKit example: 'https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions'
+            const FORM_ENDPOINT = 'YOUR_FORM_ENDPOINT_HERE';
+
+            async function submitEmail(email, formEl, successEl) {
+                const btn = formEl.querySelector('.submit-btn');
+                const input = formEl.querySelector('.email-input');
+                const originalText = btn.textContent;
+
+                btn.textContent = 'Sending...';
+                btn.disabled = true;
+                input.disabled = true;
+
+                try {
+                    const response = await fetch(FORM_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email })
+                    });
+
+                    if (!response.ok) throw new Error('Submission failed');
+
+                    // Show success
+                    formEl.style.display = 'none';
+                    successEl.classList.add('show');
+
+                } catch (err) {
+                    // Reset on error
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    input.disabled = false;
+                    input.classList.add('shake');
+                    setTimeout(() => input.classList.remove('shake'), 400);
+                    console.error('Form error:', err);
+                }
+            }
+
+            function validateAndSubmit(formEl, successEl) {
+                formEl.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const input = formEl.querySelector('.email-input');
+                    const email = input.value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                    if (!email || !emailRegex.test(email)) {
+                        input.classList.add('shake');
+                        setTimeout(() => input.classList.remove('shake'), 400);
+                        return;
+                    }
+
+                    submitEmail(email, formEl, successEl);
+                });
+            }
+
+            validateAndSubmit(
+                document.getElementById('hero-form'),
+                document.getElementById('hero-success')
+            );
+            validateAndSubmit(
+                document.getElementById('cta-form'),
+                document.getElementById('cta-success')
+            );
+
+
+            // ── FIX #3: MOBILE NAV ──
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileClose = document.getElementById('mobile-close');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function openMenu() {
+                mobileMenu.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMenu() {
+                mobileMenu.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            hamburger.addEventListener('click', openMenu);
+            mobileClose.addEventListener('click', closeMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+
+            // ── FIX #5: CUSTOM CURSOR (only activates on pointer:fine) ──
+            const cursor = document.querySelector('#custom-cursor');
+            if (window.matchMedia('(pointer: fine)').matches) {
+                let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+                document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+
+                function lerp(start, end, amt) {
+                    return (1 - amt) * start + amt * end;
+                }
+
+                function animateCursor() {
+                    cursorX = lerp(cursorX, mouseX, 0.45);
+                    cursorY = lerp(cursorY, mouseY, 0.45);
+                    cursor.style.left = `${cursorX}px`;
+                    cursor.style.top = `${cursorY}px`;
+                    requestAnimationFrame(animateCursor);
+                }
+                animateCursor();
+
+                document.querySelectorAll('button, a, input').forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+                });
+            }
+
+
+            // ── SCROLL-TRIGGERED CARD REVEALS ──
+            const cards = document.querySelectorAll('.syllabus-card');
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const index = Array.from(cards).indexOf(entry.target);
+                        setTimeout(() => {
+                            entry.target.classList.add('revealed');
+                        }, index * 100);
+                        cardObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            cards.forEach(card => cardObserver.observe(card));
+
+            // Testimonial reveal (reuse same observer logic)
+            const testimonials = document.querySelectorAll('.testimonial-card');
+            const tObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const index = Array.from(testimonials).indexOf(entry.target);
+                        setTimeout(() => entry.target.classList.add('revealed'), index * 120);
+                        tObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            testimonials.forEach(t => tObserver.observe(t));
+
+
+            // ── HERO ENTRANCE ──
+            document.querySelectorAll('.hero-animate').forEach((el, index) => {
+                setTimeout(() => el.classList.add('visible'), index * 150);
+            });
+
+            // ── LUME FLICKER ON UNIMATIC ──
+            const headlineSpan = document.querySelector('h1.title-branded span');
+
+            function triggerFlicker() {
+                if (!headlineSpan || headlineSpan.classList.contains('lume-flicker')) return;
+                headlineSpan.classList.add('lume-flicker');
+                headlineSpan.addEventListener('animationend', () => {
+                    headlineSpan.classList.remove('lume-flicker');
+                }, { once: true });
+            }
+
+            setTimeout(triggerFlicker, 900);
+            setInterval(triggerFlicker, 3000);
+            if (headlineSpan) headlineSpan.addEventListener('mouseenter', triggerFlicker);
+
+
+            // ── SCROLL PROGRESS BAR ──
+            const progressBar = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = `${pct}%`;
+            }, { passive: true });
+
+
+            // ── CTA PARALLAX TEXT ──
+            const ctaParallax = document.getElementById('cta-parallax');
+            const ctaSection = document.getElementById('signup');
+            if (ctaParallax && ctaSection) {
+                window.addEventListener('scroll', () => {
+                    const rect = ctaSection.getBoundingClientRect();
+                    const sectionH = ctaSection.offsetHeight;
+                    // Start moving the moment the section enters the viewport
+                    const totalTravel = sectionH + window.innerHeight;
+                    const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / totalTravel));
+                    const shift = (progress - 0.5) * 500;
+                    ctaParallax.style.transform = `translate(calc(-50% + ${shift}px), -50%)`;
+                }, { passive: true });
+            }
+
+
+            // ── ACTIVE NAV INDICATOR ──
+            const sections = document.querySelectorAll('section, header');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            sections.forEach(section => navObserver.observe(section));
+
+        });
+    </script>
+</body>
+</html>
